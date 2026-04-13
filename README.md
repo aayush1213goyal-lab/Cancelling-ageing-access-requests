@@ -1,4 +1,4 @@
-# Access Request Automation Tool
+# Access Request Automation Script
 
 ## Overview
 
