@@ -12,6 +12,7 @@ The tool is designed for Identity and Access Management (IAM) operations teams t
 - **Pending Approvals Retrieval**: Fetches all pending access request approvals from the configured tenant.
 - **Age-Based Filtering**: Identifies requests older than a configurable threshold (default: 1 day).
 - **Automated Closure**: Closes identified old requests with a standardized termination message.
+- **Email Notifications**: Sends closure notification emails to requesters when an email address is available.
 - **Configurable**: Uses environment variables for all configuration, making it adaptable to different environments.
 - **Testing Support**: Includes unit tests for key functions to ensure reliability.
 - **Error Handling**: Comprehensive error handling for API failures and missing configurations.
@@ -66,6 +67,13 @@ CLIENT_SECRET=your-client-secret
 API_URL=https://your-tenant.api.identitynow-demo.com/v2025/access-request-approvals/pending
 API_URL1=https://your-tenant.api.identitynow-demo.com/v2025/access-requests/close
 
+# Email Configuration
+EMAIL_SMTP_SERVER=smtp.example.com
+EMAIL_SMTP_PORT=587
+EMAIL_USERNAME=your-email@example.com
+EMAIL_PASSWORD=your-email-password
+EMAIL_FROM=your-email@example.com
+
 # Processing Configuration
 DAYS_OLD=30  # Number of days after which requests are considered old
 ```
@@ -96,7 +104,8 @@ This will:
 2. Retrieve all pending approvals
 3. Filter requests older than `DAYS_OLD` days
 4. Close each old request
-5. Print summary statistics
+5. Send email notifications for closed requests when a requester email is available
+6. Print summary statistics
 
 ### Sample Output
 
@@ -173,7 +182,7 @@ Edit the `message` field in `close_request_approval()` in `utils.py`.
 Adjust `DAYS_OLD` in `.env` or make it dynamic.
 
 ### Adding Email Notifications
-To send emails when requests are closed, integrate an email service (e.g., SMTP or SendGrid) and call it after successful closure in `main.py`.
+This script now supports email notifications for closed requests. Configure SMTP settings in `.env`, and when the approval object contains a requester email address, the system will send a closure notification automatically.
 
 ## Troubleshooting
 
